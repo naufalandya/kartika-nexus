@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply bg-canvas text-ink font-sans text-base antialiased;
+  }
+
+  /* One visible focus style for the whole app. Never removed. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-canvas rounded-[6px];
+  }
+
+  h1 { @apply text-xl font-bold tracking-[-0.01em]; }
+  h2 { @apply text-lg font-semibold tracking-[-0.005em]; }
+  h3 { @apply text-base font-semibold; }
+
+  button { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed; }
+
+  ::selection { @apply bg-brand-100 text-brand-800; }
+
+  /* The header is sticky, so nothing scrolled-to may land underneath it. */
+  :where(a, button, tr, [tabindex], :target) { scroll-margin-top: 5.5rem; }
+}
+
+@layer components {
+  /* --- Surfaces --------------------------------------------------------- */
+  .card {
+    @apply bg-surface border border-line rounded-2xl shadow-card;
+  }
+  .card-pad { @apply p-5 sm:p-6; }
+
+  /* Small all-caps section label. 12px is the floor. */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.08em] text-ink-mute;
+  }
+
+  /* --- Chips ------------------------------------------------------------ */
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium
+           border border-line bg-canvas text-ink-soft whitespace-nowrap;
+  }
+  .chip-ok     { @apply bg-brand-50  text-brand-800  border-brand-100; }
+  .chip-warn   { @apply bg-warn-50   text-warn-700   border-warn-100; }
+  .chip-danger { @apply bg-danger-50 text-danger-700 border-danger-100; }
+  .chip-info   { @apply bg-info-50   text-info-700   border-info-100; }
+
+  /* --- Buttons ---------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl text-base font-semibold
+           transition-colors duration-150 min-h-[2.5rem] px-4
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-sm { @apply min-h-[2.25rem] px-3 text-base; }
+  .btn-primary { @apply bg-brand-700 text-white hover:bg-brand-800; }
+  .btn-neutral { @apply bg-ink text-white hover:bg-slate-800; }
+  .btn-quiet   { @apply bg-surface text-ink-soft border border-line hover:bg-canvas hover:text-ink; }
+  .btn-danger  { @apply bg-danger-600 text-white hover:bg-danger-700; }
+
+  /* --- Form fields ------------------------------------------------------ */
+  .field {
+    @apply w-full px-3 py-2 rounded-xl border border-line bg-surface text-base text-ink
+           placeholder:text-ink-mute min-h-[2.5rem]
+           focus:border-brand-600 focus:outline-none;
+  }
+  .field-label { @apply block text-xs font-semibold text-ink-soft mb-1.5; }
+
+  /* --- Table ------------------------------------------------------------ */
+  .tbl { @apply w-full text-left text-sm; }
+  .tbl thead th {
+    @apply py-2.5 px-4 text-xs font-semibold uppercase tracking-[0.06em] text-ink-mute
+           bg-canvas border-b border-line whitespace-nowrap;
+  }
+  .tbl tbody td { @apply py-3 px-4 align-middle border-b border-line/70; }
+  .tbl tbody tr:last-child td { @apply border-b-0; }
+
+  /* Header stays put while a long log scrolls inside its own box. */
+  .tbl-sticky thead th { @apply sticky top-0 z-10; }
+
+  /* --- Live dot ---------------------------------------------------------- */
+  .dot { @apply inline-block w-2 h-2 rounded-full shrink-0; }
+}
+
+/* Scrollbars: thin, quiet. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CDD5E0; border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #AEB8C7; background-clip: content-box; }
+
+/* Respect the operator's motion preference — nothing animates if they say no. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; border-color: #CBD5E1; }
+}
